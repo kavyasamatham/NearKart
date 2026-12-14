@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | NearKart</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f7faf8;
+    }
+
+    .details-page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .product-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      color: #176b55;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      padding: 28px;
+      background: white;
+      border: 1px solid #e1e9e5;
+      border-radius: 20px;
+    }
+
+    .product-image-box {
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f2f7f4;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    #productImage {
+      width: 100%;
+      height: 340px;
+      object-fit: contain;
+    }
+
+    .product-info {
+      align-self: center;
+    }
+
+    .product-label {
+      color: #176b55;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #productName {
+      margin: 10px 0;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .product-description {
+      color: #68776f;
+      line-height: 1.8;
+    }
+
+    .product-meta {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f7faf8;
+      border-radius: 12px;
+    }
+
+    .product-meta p {
+      margin: 7px 0;
+    }
+
+    .details-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .details-actions button {
+      flex: 1;
+      min-width: 150px;
+      padding: 13px 16px;
+      border: 1px solid #176b55;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: #176b55;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: white;
+      color: #176b55;
+    }
+
+    .primary-btn:hover {
+      background: #10513f;
+    }
+
+    .secondary-btn:hover {
+      background: #e8f5ef;
+    }
+
+    .shops-section {
+      margin-top: 30px;
+      padding: 25px;
+      border: 1px solid #e1e9e5;
+      border-radius: 20px;
+      background: white;
+    }
+
+    .shops-section[hidden] {
+      display: none;
+    }
+
+    .shops-section h2 {
+      margin-top: 0;
+    }
+
+    #shopsList {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .shop-detail-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid #e1e9e5;
+      border-radius: 14px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .shop-price {
+      color: #176b55;
+      font-size: 28px;
+      margin: 10px 0;
+    }
+
+    .stock-available {
+      color: #16834a;
+      font-weight: 700;
+    }
+
+    .stock-unavailable {
+      color: #c0392b;
+      font-weight: 700;
+    }
+
+    .shop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .shop-actions a,
+    .shop-actions button {
+      flex: 1;
+      min-width: 110px;
+      padding: 11px;
+      border-radius: 9px;
+      text-align: center;
+      text-decoration: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .directions-link {
+      background: #176b55;
+      color: white;
+    }
+
+    .shop-share-btn {
+      background: white;
+      color: #176b55;
+      border: 1px solid #176b55;
+    }
+
+    .demo-note {
+      color: #718078;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .product-layout {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+
+      .product-image-box {
+        min-height: 230px;
+      }
+
+      #productImage {
+        height: 240px;
+      }
+
+      #shopsList {
+        grid-template-columns: 1fr;
+      }
+
+      .shops-section {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="details-page">
+
+    <header class="product-topbar">
+      <a class="back-link" href="index.html">← Back to NearKart</a>
+      <strong class="logo">Near<span style="color:#e69b39">Kart</span></strong>
+    </header>
+
+    <section class="product-layout">
+      <div class="product-image-box">
+        <img id="productImage" src="" alt="Product image"
+             onerror="this.style.display='none'">
+      </div>
+
+      <div class="product-info">
+        <p class="product-label" id="productCategory">Loading category...</p>
+
+        <h1 id="productName">Loading product...</h1>
+
+        <p>
+          <strong>Brand:</strong>
+          <span id="productBrand">Loading...</span>
+        </p>
+
+        <p class="product-description" id="productDescription">
+          Loading product details...
+        </p>
+
+        <div class="product-meta">
+          <p>📍 Compare prices from listed local shops.</p>
+          <p>📦 Check listed stock availability.</p>
+          <p>🗺️ Open directions to a shop using Google Maps.</p>
+        </div>
+
+        <div class="details-actions">
+          <button class="primary-btn" id="compareButton">
+            Compare Shop Prices
+          </button>
+
+          <button class="secondary-btn" id="shareButton">
+            ↗ Share Product
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shops-section" id="shopsSection" hidden>
+      <h2>Compare Shop Prices</h2>
+      <p class="product-description">
+        Compare shop prices, listed stock and locations for this product.
+      </p>
+
+      <div id="shopsList"></div>
+
+      <p class="demo-note">
+        Listings may be sample data. Confirm the actual price, stock and
+        address with the shop before visiting.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="product.js"></script>
+  <script>
+    // Automatically show comparisons when Compare Prices is clicked on home.
+    if (new URLSearchParams(window.location.search).get("compare") === "1") {
+      window.addEventListener("load", () => {
+        document.getElementById("compareButton")?.click();
+      });
+    }
+  </script>
+</body>
+</html>

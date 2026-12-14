@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NearKart | Smart Local Shopping</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="#">Near<span>Kart</span></a>
+
+    <div class="location-box">
+      <span class="location-icon">📍</span>
+      <div>
+        <small>Your location</small>
+        <select id="locationSelect">
+          <option value="all">All locations</option>
+          <option value="Bhimavaram">Bhimavaram</option>
+          <option value="Vijayawada">Vijayawada</option>
+          <option value="Rajahmundry">Rajahmundry</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <span class="tagline">YOUR NEIGHBOURHOOD, ONE SEARCH AWAY</span>
+      <h1>Find what you need.<br><span>Near you.</span></h1>
+      <p>Discover local shops, explore products and compare prices easily.</p>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search medicines, groceries, electronics..."
+        >
+        <button id="searchBtn">Search</button>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h2>Explore Categories</h2>
+      <p class="section-description">Find everyday essentials in one place.</p>
+
+      <div class="category-list">
+        <button class="category" data-category="Medicines">💊<span>Medicines</span></button>
+        <button class="category" data-category="Electronics">🎧<span>Electronics</span></button>
+        <button class="category" data-category="Groceries">🛒<span>Groceries</span></button>
+        <button class="category" data-category="Fashion">👕<span>Fashion</span></button>
+        <button class="category" data-category="Personal Care">🧴<span>Personal Care</span></button>
+        <button class="category" data-category="Stationery">📚<span>Stationery</span></button>
+      </div>
+    </section>
+
+    <section class="products-section">
+      <div class="section-heading">
+        <div>
+          <h2>Explore Products</h2>
+          <p class="section-description">Discover items from local listings.</p>
+        </div>
+        <span id="resultCount">Loading...</span>
+      </div>
+
+      <div id="productList" class="product-grid">
+        <p>Loading products...</p>
+      </div>
+    </section>
+
+    <section id="comparisonSection" class="comparison-section" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>Compare Shop Prices</h2>
+          <p class="section-description">Compare available local listings.</p>
+        </div>
+      </div>
+      <div id="comparisonList" class="product-grid"></div>
+    </section>
+
+    <section class="map-section">
+      <h2>Find Nearby Shops 📍</h2>
+      <p class="section-description">Explore shop locations on the map.</p>
+
+      <div id="shopMap"></div>
+      <p class="map-note">
+        Sample locations only. Verify shop details before visiting.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <a class="logo" href="#">Near<span>Kart</span></a>
+    <p>Discover local. Compare smart.</p>
+    <small>© 2026 NearKart. Local shopping made easier.</small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
